@@ -1,0 +1,10 @@
+[Unit]
+Description=Agent Island private T3 feed
+[Service]
+ExecStart=/usr/bin/python3 -B %h/.local/share/agent-island-community/bridge.py
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+UMask=0077
+[Install]
+WantedBy=default.target

@@ -1,0 +1,36 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = 'io.github.djordjeveljkovic.agentisland'
+    compileSdk { version = release(37) { minorApiLevel = 0 } }
+    ndkVersion = '27.1.12297006'
+    defaultConfig {
+        applicationId = namespace
+        minSdk = 36
+        targetSdk = 37
+        versionCode = 1
+        versionName = '0.1.0-alpha01'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    sourceSets.main.jniLibs.srcDir(layout.buildDirectory.dir('native').get().asFile)
+}
+def sdk = androidComponents.sdkComponents.sdkDirectory
+def buildNode = tasks.register('buildPrivateNode', Exec) {
+    workingDir rootProject.file('embedded')
+    inputs.files(fileTree(workingDir))
+    def output = layout.buildDirectory.dir('native/arm64-v8a')
+    outputs.file(output.map { it.file('libprivatefeed.so') })
+    doFirst {
+        environment 'ANDROID_HOME', sdk.get().asFile.absolutePath
+        commandLine 'bash', 'build.sh', output.get().asFile.absolutePath
+    }
+}
+tasks.named('preBuild').configure { dependsOn buildNode }
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
