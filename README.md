@@ -4,6 +4,10 @@ Follow coding agents from the top of your Android screen. Tap below the camera t
 
 **Independent, unofficial companion for T3 Code.** This project is not affiliated with, endorsed by or maintained by T3 Tools, Inc.
 
+**[Download Android APK · 0.1.0-alpha01](https://github.com/djordjeveljkovic/agent-island/releases/download/v0.1.0-alpha01/Agent-Island-0.1.0-alpha01-arm64-v8a.apk)** · [Release notes and SHA-256](https://github.com/djordjeveljkovic/agent-island/releases/tag/v0.1.0-alpha01)
+
+Android 16+ · ARM64. Open the downloaded APK on your phone, install it and follow [Setup](#setup). Building from source is optional. Read the [permission and privacy notes](SECURITY.md) before granting access.
+
 [![Verify](https://github.com/djordjeveljkovic/agent-island/actions/workflows/verify.yml/badge.svg)](https://github.com/djordjeveljkovic/agent-island/actions/workflows/verify.yml)
 [![License](https://img.shields.io/badge/license-MIT-58e8c8)](LICENSE)
 
@@ -17,7 +21,7 @@ Follow coding agents from the top of your Android screen. Tap below the camera t
 - An expandable notification or a request for Android Live Updates. Android and your device manufacturer decide whether to promote it.
 - Two sources of activity. Mirror notifications already delivered by the official app, or connect the optional read-only desktop bridge for more detail.
 
-**Source preview.** The Android build targets ARM64 devices running Android 16 or newer. The reference desktop setup uses Linux. The bridge depends on the current local database schema. There is no hosted Agent Island service. This repository contains no production signing key or prebuilt release APK.
+**Public alpha.** The Android build targets ARM64 devices running Android 16 or newer. The reference desktop setup uses Linux. The bridge depends on the current local database schema. There is no hosted Agent Island service. Signed APKs are distributed through GitHub Releases.
 
 ## Camera and display
 
